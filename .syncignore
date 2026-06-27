@@ -1,0 +1,10 @@
+.vscode/tasks.json
+.impulse/**/*copy*
+.impulse/de.toem.impulse.base/licenses
+.impulse/de.toem.impulse.base/colors
+.impulse/de.toem.impulse.base/templates
+.impulse/de.toem.impulse.base/producers
+.impulse/de.toem.impulse.base/adaptors
+.impulse/de.toem.impulse.base/formatters
+.impulse/.hints
+scripts

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<serializers name="Serializers">
+    <serializer.builtin name="de.toem.impulse.reader.vcd" namePattern="\.vcd$,\.VCD$">
+        <serializer.configuration.default name="Configuration"/>
+    </serializer.builtin>
+    <serializer.builtin name="de.toem.impulse.reader.fstn" namePattern="\.fst$,\.FST$">
+        <serializer.configuration.default name="Metrics">
+            <properties len="1">
+                <lazy>false</lazy>
+            </properties>
+            <record.analysis name="Analysis" producer="de.toem.impulse.cellProducer.transactionMetrix">
+                <record.source name="Source" reference=".."/>
+            </record.analysis>
+        </serializer.configuration.default>
+        <serializer.configuration.default name="Configuration"/>
+    </serializer.builtin>
+    <serializer.builtin name="de.toem.impulse.reader.fst" namePattern="\.fst$,\.FST$">
+        <serializer.configuration.default name="Metrics">
+            <properties len="1">
+                <lazy>false</lazy>
+            </properties>
+            <record.analysis name="Analysis" producer="de.toem.impulse.cellProducer.transactionMetrix">
+                <record.source name="Source" reference=".."/>
+            </record.analysis>
+        </serializer.configuration.default>
+    </serializer.builtin>
+    <serializer.builtin name="de.toem.impulse.reader.fsdbn" namePattern="\.fsdb$,\.FSDB$"/>
+    <serializer.builtin name="de.toem.serializer.genericXmlWriter">
+        <serializer.configuration.default name="Wallet" pattern="walMl$,walML$" description="Wallet xml file" version="1"/>
+        <serializer.configuration.default name="Record" pattern="recMl$,recML$" description="Record xml file" version="1"/>
+        <serializer.configuration.default name="All" pattern="all$">
+            <properties len="1">
+                <includeDefaults>true</includeDefaults>
+            </properties>
+        </serializer.configuration.default>
+    </serializer.builtin>
+    <serializer.builtin name="de.toem.serializer.genericXmlReader">
+        <serializer.configuration.default name="Wallet" pattern="walMl$,walML$" description="Wallet xml file" version="1"/>
+        <serializer.configuration.default name="Record" pattern="recMl$,recML$" description="Record xml file" version="1"/>
+    </serializer.builtin>
+    <serializer.builtin name="de.toem.serializer.genericZmlWriter">
+        <serializer.configuration.default name="Wallet" pattern="walMz$,walMZ$" description="Wallet xml file" version="1"/>
+        <serializer.configuration.default name="Record" pattern="recMz$,recMZ$" description="Record xml file" version="1"/>
+    </serializer.builtin>
+    <serializer.builtin name="de.toem.serializer.genericZmlReader">
+        <serializer.configuration.default name="Wallet" pattern="walMz$,walMZ$" description="Wallet xml file" version="1"/>
+        <serializer.configuration.default name="Record" pattern="recMz$,recMZ$" description="Record xml file" version="1"/>
+    </serializer.builtin>
+    <serializer.builtin name="de.toem.impulse.reader.flux" namePattern="\.recTR$,\.recTr$,\.flux$,\.FLUX$"/>
+    <serializer.builtin name="de.toem.impulse.reader.recjx" namePattern="\.recJX$,\.recJx$"/>
+    <serializer.builtin name="de.toem.impulse.reader.line"/>
+    <serializer.builtin name="de.toem.impulse.reader.bytes"/>
+    <serializer.builtin name="de.toem.impulse.reader.scv" namePattern="\.scv$,\.SCV$,\.txlog$">
+        <serializer.configuration.default name="Metrics">
+            <properties len="1">
+                <lazy>false</lazy>
+            </properties>
+            <record.analysis name="Analysis" producer="de.toem.impulse.cellProducer.transactionMetrix">
+                <record.source name="Source" reference=".."/>
+            </record.analysis>
+        </serializer.configuration.default>
+    </serializer.builtin>
+    <serializer.builtin name="de.toem.impulse.reader.ftr" namePattern="\.ftr$,\.FTR$">
+        <serializer.configuration.default name="Metrics">
+            <properties len="1">
+                <lazy>false</lazy>
+            </properties>
+            <record.analysis name="Analysis" producer="de.toem.impulse.cellProducer.transactionMetrix">
+                <record.source name="Source" reference=".."/>
+            </record.analysis>
+        </serializer.configuration.default>
+    </serializer.builtin>
+    <reader.csv name="SystemLog CSV Reader" warningPattern="warning" dateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'" quote="1" s2="3" s3="4" s4="4" s5="3" s6="3" fatalPattern="critical" domainMode="3" m1="Timestamp" m2="Level" m3="Component" m4="EventID" m5="Message" m6="Metadata" nameMode="1" noOfColumns="6" mode="2" namePattern="csv.log" domainUnit="1us" tagSource="2" description="Reader for system log CSV file with timestamp, level, component, event ID, message, and metadata columns" errorPattern="error" name1Source="3" sepComma="true" hasLabels="false" sepSemi="false">
+        <properties len="2">
+            <charSet>UTF-8</charSet>
+            <relativeDomain>true</relativeDomain>
+        </properties>
+    </reader.csv>
+    <reader.log.json name="GELF Log Reader" namePattern="gelf.log">
+        <properties len="3">
+            <charSet>UTF-8</charSet>
+            <relativeDomain>true</relativeDomain>
+            <relativeDomainValue>true</relativeDomainValue>
+        </properties>
+        <reader.log.json.option name="Event" domainSource="4" warningPattern="4" action="1" s1="3" s2="3" s3="3" s4="2" s5="1" s6="3" s7="3" s8="3" s9="3" m11="User" m10="Peer" fatalPattern="0|1|2" domainMode="1" m1="Version" m2="Host" m3="Message" m4="Timestamp" m5="Level" m6="Event ID" m7="Source" m8="Component" m9="Sensor" nameMode="2" domainUnit="s" tagSource="5" values="version,host,short_message,timestamp,level,_event_id,_source,_component,_sensor,_peer,_user" errorPattern="3" s11="3" s10="3" name1Source="2"/>
+        <reader.log.json.option name="Ignore other" path="*"/>
+    </reader.log.json>
+    <reader.log.json name="JSON Log Reader" namePattern="sjson.log">
+        <properties len="3">
+            <charSet>UTF-8</charSet>
+            <relativeDomain>true</relativeDomain>
+            <relativeDomainValue>true</relativeDomainValue>
+        </properties>
+        <reader.log.json.option name="Event" domainSource="1" warningPattern="warning" dateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'" action="1" s2="3" s3="4" s4="4" s5="3" s6="4" fatalPattern="critical|fatal" domainMode="3" m1="Timestamp" m2="Level" m3="Source" m4="Event ID" m5="Message" m6="Host" nameMode="1" domainUnit="1ms" tagSource="2" values="timestamp,severity,source,event_id,message,host" errorPattern="error" name1Source="3"/>
+        <reader.log.json.option name="Metadata" path="metadata" action="2" s1="4" s2="4" s3="4" s4="4" m1="Component" m2="Sensor" m3="Peer" m4="User" values="component,sensor,peer,user"/>
+        <reader.log.json.option name="Ignore other" path="*"/>
+    </reader.log.json>
+    <reader.log.xml name="Log4j XML Reader" namePattern="log4j_xml.log">
+        <properties len="3">
+            <relativeDomain>true</relativeDomain>
+            <xmlFragment>true</xmlFragment>
+            <relativeDomainValue>true</relativeDomainValue>
+        </properties>
+        <reader.log.xml.option name="Event" domainSource="3" warningPattern="WARN" path="log4j:event" action="1" s2="4" s4="4" s5="4" fatalPattern="FATAL|CRITICAL" domainMode="2" m2="Logger" m3="Timestamp" m5="Thread" attributes="logger,timestamp,level,thread" nameMode="1" domainUnit="ms" tagSource="4" errorPattern="ERROR" namePrefix="_" name1Source="2"/>
+        <reader.log.xml.option name="Message" path="log4j:event/log4j:message" action="2" s1="3" m1="Message"/>
+        <reader.log.xml.option name="Properties" path="log4j:event/log4j:properties/log4j:data" action="2" s2="3" s3="3" m2="PropName" m3="PropValue" attributes="name,value"/>
+        <reader.log.xml.option name="Ignore other" path="*"/>
+    </reader.log.xml>
+    <reader.log.json name="Log4J2 JSON Reader" namePattern="log4j2_json.log">
+        <properties len="4">
+            <domainBase>ms</domainBase>
+            <charSet>UTF-8</charSet>
+            <relativeDomain>true</relativeDomain>
+            <relativeDomainValue>false</relativeDomainValue>
+        </properties>
+        <reader.log.json.option name="Event" domainSource="1" warningPattern="WARN|WARNING" debugPattern="DEBUG" action="1" s1="2" s2="4" s3="4" s4="4" s5="3" s6="4" s7="4" nameSeparator="_" infoPattern="INFO" fatalPattern="FATAL|ALERT" domainMode="2" m1="Timestamp" m2="Thread" m3="Level" m4="Logger" m5="Message" m6="EndOfBatch" m7="LoggerFqcn" nameMode="1" domainUnit="ms" tagSource="3" values="timeMillis,thread,level,loggerName,message,endOfBatch,loggerFqcn" errorPattern="ERROR" name1Source="4"/>
+        <reader.log.json.option name="Context" path="context" action="2" s1="4" s2="4" s3="4" s4="4" s5="4" s6="4" s7="4" s8="4" s9="4" m1="Component" m2="Sensor" m3="Peer" m4="User" m5="Interface" m6="Task" m7="Part" m8="Port" m9="Unit" values="component,sensor,peer,user,iface,task,part,port,unit"/>
+        <reader.log.json.option name="Ignore other" path="*"/>
+    </reader.log.json>
+    <reader.log.pattern name="Logfmt Reader" namePattern="logfmt.log">
+        <properties len="2">
+            <relativeDomain>true</relativeDomain>
+            <enabled>true</enabled>
+        </properties>
+        <reader.log.pattern.option name="Event" domainSource="1" warningPattern="warning" dateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'" debugPattern="debug" action="1" s2="4" s3="4" s4="4" s5="4" nameSeparator="_" pattern="ts=([^\s]+)\s+sev=([^\s]+)\s+src=([^\s]+)\s+id=([^\s]+)(?:\s+\w+=(?:&quot;[^&quot;]*&quot;|[^\s]+))*\s+msg=&quot;([^&quot;]*)&quot;" infoPattern="info" fatalPattern="critical" domainMode="3" m1="Timestamp" m2="Level" m3="Source" m4="EventID" m5="Message" nameMode="1" tagSource="2" description="Logfmt key=value parser" errorPattern="error" namePrefix="#" name1Source="3">
+            <example>ts=2026-06-02T12:25:28.351080Z sev=info src=ECU_COMM_UART id=EVT_180 component=uart iface=ttyS1 sensor=T3 peer=gw-01 user=admin msg="Interconnect congestion: 97.55% utilization"
+ts=2026-06-02T12:25:28.351097Z sev=info src=WIFI_MODULE id=EVT_063 component=wifi iface=wlan0 sensor=T2 peer=node-07 user=guest msg="Task {task} suspended"
+ts=2026-06-02T12:25:28.351105Z sev=error src=SENSOR_GPS id=EVT_044 component=sensor sensor=gps peer=gw-01 user=guest msg="GPIO controller failure"
+ts=2026-06-02T12:25:28.351112Z sev=info src=RTOS_SCHED id=EVT_069 component=rtos task=scheduler sensor=T1 peer=gw-01 user=guest msg="PDMA transaction: src=0x33a2, dst=0x33a2, size=37.86"
+ts=2026-06-02T12:25:28.351270Z sev=critical src=SENSOR_ACCEL id=EVT_010 component=sensor sensor=accel peer=node-07 user=guest msg="Possible memory leak detected: +47.03MB in 496s"</example>
+        </reader.log.pattern.option>
+    </reader.log.pattern>
+    <reader.log.pattern name="Plain Pattern Log Reader" namePattern="plain\.log" description="Reader for plain text logs with ISO timestamp, log level, component, and message">
+        <properties len="2">
+            <charSet>UTF-8</charSet>
+            <relativeDomain>true</relativeDomain>
+        </properties>
+        <reader.log.pattern.option name="Event" domainSource="1" warningPattern="WARNING" dateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'" action="1" s1="2" s2="3" s3="4" s4="5" pattern="([^\s]+)\s+\[(\w+)\]\s+([^:]+):\s+(.*?)\s+\(id=([^)]+)\)" fatalPattern="CRITICAL" domainMode="3" m1="Timestamp" m2="Level" m3="Component" m4="Message" m5="EventID" nameMode="1" domainUnit="us" tagSource="2" errorPattern="ERROR" name1Source="3"/>
+    </reader.log.pattern>
+    <reader.log.pattern name="Syslog RFC3164 Reader" namePattern="syslog3164.log" description="Syslog RFC3164 with module and level extraction">
+        <properties len="1">
+            <relativeDomain>true</relativeDomain>
+        </properties>
+        <reader.log.pattern.option name="Events" domainSource="2" warningPattern="WARNING" dateFormat="MMM dd HH:mm:ss" debugPattern="DEBUG|TRACE" action="1" s1="4" s3="4" s4="4" s5="4" s6="4" pattern="&lt;([0-9]+)&gt;([A-Z][a-z][a-z]\s{1,2}\d{1,2}\s\d{2}:\d{2}:\d{2})\s([\w][\w\d\.\-]*)\s([\w_]+):\s([A-Z]+)\s(.*)" infoPattern="INFO" fatalPattern="CRITICAL" domainMode="6" m1="Priority" m2="Timestamp" m3="Hostname" m4="Module" m5="Level" m6="Message" nameMode="2" tagSource="5" description="Syslog events with module, level and event ID" errorPattern="ERROR" name1Source="3">
+            <example>&amp;lt;13&amp;gt;Jun 02 12:25:28 accel.stor-01 STORAGE_CTRL: INFO DMA {resource} priority changed to 89.6 (id=EVT_168)&lt;br/&gt;&amp;lt;13&amp;gt;Jun 02 12:25:28 ecu.ecu-01 ECU_PWR: INFO System boot completed in 602 ms (id=EVT_002)&lt;br/&gt;&amp;lt;13&amp;gt;Jun 02 12:25:28 base.net-02 WIFI_MODULE: INFO Memory fragmentation: 60.1% (id=EVT_086)&lt;br/&gt;&amp;lt;13&amp;gt;Jun 02 12:25:28 sensors.sens-03 SENSOR_GPS: ERROR Data overrun on interface {iface} (id=EVT_041)&lt;br/&gt;&amp;lt;13&amp;gt;Jun 02 12:25:28 accel.ui-01 UI_CONTROLLER: CRITICAL Watchdog triggered a system reset (id=EVT_012)&lt;br/&gt;&amp;lt;13&amp;gt;Jun 02 12:25:28 accel.usb-01 USB_HOST: ALERT Security alert: {desc} (id=EVT_036)</example>
+        </reader.log.pattern.option>
+    </reader.log.pattern>
+    <reader.log.pattern name="Syslog RFC5424 Reader" namePattern="syslog5424.log" description="Syslog RFC5424 with module and event ID extraction">
+        <properties len="1">
+            <relativeDomain>true</relativeDomain>
+        </properties>
+        <reader.log.pattern.option name="Events" domainSource="3" dateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'" action="1" s1="4" s2="1" s4="4" s5="4" s6="4" s7="4" pattern="&lt;([0-9]+)&gt;([0-9]+)\s(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z)\s([\w][\w\d\.\-]*)\s([\w_]+)\s-\s(EVT_[0-9]+)\s-\s(.*)" domainMode="3" m1="Priority" m2="Version" m3="Timestamp" m4="Hostname" m5="Module" m6="EventID" m7="Message" nameMode="2" description="Syslog RFC5424 events with module and event ID" name1Source="4">
+            <example>&lt;13&gt;1 2026-06-02T12:25:28.700999Z ecu.ecu-02 ECU_COMM_UART - EVT_287 - System maintenance mode entered
+&lt;13&gt;1 2026-06-02T12:25:28.701008Z base.diag-01 DIAGNOSTICS - EVT_142 - Queue {resource} destroyed
+&lt;13&gt;1 2026-06-02T12:25:28.701018Z base.bl-01 BOOTLOADER - EVT_196 - CAN message received ID=0x2104, DLC=11.69
+&lt;13&gt;1 2026-06-02T12:25:28.701025Z ecu.ecu-01 ECU_PWR - EVT_094 - TLB flushed for address 0xcfbd
+&lt;13&gt;1 2026-06-02T12:25:28.701031Z accel.ui-01 UI_CONTROLLER - EVT_056 - NTP synchronized to 93.84</example>
+        </reader.log.pattern.option>
+    </reader.log.pattern>
+    <reader.log.pattern name="SystemC Log Reader" namePattern="systemc.log" description="Parser for SystemC logs with timestamp [component] level: message format">
+        <properties len="3">
+            <domainBase>ns</domainBase>
+            <relativeDomain>true</relativeDomain>
+            <relativeDomainValue>true</relativeDomainValue>
+        </properties>
+        <reader.log.pattern.option name="Log Event" domainSource="1" warningPattern="WARNING" action="1" s1="1" s2="4" s3="4" s4="3" pattern="(\d+)\s+\[([^\]]+)\]\s+(\w+):\s+(.*)" infoPattern="INFO" fatalPattern="CRITICAL" domainMode="2" m1="Timestamp" m2="Logger" m3="Level" m4="Message" nameMode="1" domainUnit="ns" tagSource="3" description="SystemC log entry pattern" errorPattern="ERROR" name1Source="2">
+            <example>1780403129079453 [WIFI_MODULE] CRITICAL: Watchdog triggered a system reset
+1780403129079463 [OTA_MANAGER] INFO: Event queue {resource} full, capacity=97.93
+1780403129079478 [NETWORK_IFACE] ERROR: CRC mismatch on packet from gw-01
+1780403129079522 [NETWORK_IFACE] WARNING: DNS lookup failed for {host}</example>
+        </reader.log.pattern.option>
+    </reader.log.pattern>
+    <reader.log.xml name="XML Event Log Reader" namePattern="xml.log" description="Parser for XML event logs with timestamp, severity, source, and message fields">
+        <properties len="2">
+            <relativeDomain>true</relativeDomain>
+            <xmlFragment>true</xmlFragment>
+        </properties>
+        <reader.log.xml.option name="Event" path="event" action="1" description="XML event start"/>
+        <reader.log.xml.option name="Timestamp" domainSource="1" dateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'" path="event/timestamp" action="2" domainMode="3" m1="Timestamp" domainUnit="us" description="Event timestamp"/>
+        <reader.log.xml.option name="Severity" warningPattern="warning" debugPattern="debug" path="event/severity" action="2" s1="4" infoPattern="info" fatalPattern="critical" m1="Level" successPattern="alert" tagSource="1" description="Log severity level" errorPattern="error"/>
+        <reader.log.xml.option name="Source" path="event/source" action="2" s1="4" m1="Logger" nameMode="1" description="Event source component" name1Source="1"/>
+        <reader.log.xml.option name="EventID" path="event/event_id" action="2" s1="3" m1="EventID" description="Event ID"/>
+        <reader.log.xml.option name="Message" path="event/message" action="2" s1="3" m1="Message" description="Event message"/>
+        <reader.log.xml.option name="Ignore other" path="*" description="Ignore metadata and other elements"/>
+    </reader.log.xml>
+    <reader.log.yaml name="YAML Event Log Reader" namePattern="yaml.log" description="Parser for YAML event logs with timestamp, severity, source, and message fields">
+        <properties len="1">
+            <domainBase>dateTime</domainBase>
+        </properties>
+        <reader.log.yaml.option name="Event" domainSource="1" warningPattern="warning" dateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'" debugPattern="debug" action="1" s2="4" s3="4" s4="3" s5="3" infoPattern="info" fatalPattern="critical" domainMode="3" m1="Timestamp" m2="Level" m3="Logger" m4="EventID" m5="Message" nameMode="1" successPattern="alert" domainUnit="us" tagSource="2" values="timestamp,severity,source,event_id,message" description="YAML event entry" errorPattern="error" name1Source="3"/>
+        <reader.log.yaml.option name="Metadata" path="metadata" action="2" s1="4" m1="Component" m2="Sensor" m3="Peer" m4="User" values="component,sensor,peer,user"/>
+    </reader.log.yaml>
+    <reader.log.pattern name="Log4j  Pattern Reader" namePattern="hwinst">
+        <properties len="2">
+            <relativeDomain>true</relativeDomain>
+            <enabled>true</enabled>
+        </properties>
+        <reader.log.pattern.option name="Event" domainSource="2" warningPattern="WARN" action="1" s1="4" s3="4" s4="4" s5="4" pattern="\[(\s*?\S*?\s*?)\] (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3}) (\S+) (\S+) - (.*)" fatalPattern="FATAL" domainMode="3" m1="Level" m2="Timestamp" m3="Logger" m4="Method" m5="Message" nameMode="2" tagSource="1" description="Log4j pattern: [Level] Date Time Logger Method - Message" errorPattern="ERROR" name1Source="3">
+            <example>[TRACE] 2020-05-11 09:33:36,097 hwinst.base.afo log -  No Local Variables are initialized for Method [_GTF&lt;br/&gt;[WARN] 2020-05-11 09:33:36,306 hwinst.base.bfo2 log - get Sinus Wave 0.9629702887498031&lt;br/&gt;[DEBUG] 2020-05-11 09:33:36,309 hwinst.base.afo log -  rcu:&lt;br/&gt;[INFO] 2020-05-11 09:33:36,311 hwinst.base.bfo log -  ACPI: Local APIC address 0xfee00000&lt;br/&gt;[ERROR] 2020-05-11 09:33:36,324 hwinst.base.afo log -  logitech-hidpp-device error&lt;br/&gt;[FATAL] 2020-05-11 09:33:36,337 hwinst.base.bfo2 log - get Sinus Wave 0.8179340117971631</example>
+        </reader.log.pattern.option>
+    </reader.log.pattern>
+    <reader.csv name="Log4j CSV Reader" domainSource="2" tracePattern="TRACE" warningPattern="WARN" debugPattern="DEBUG" s3="4" s5="4" s7="3" s9="4" infoPattern="INFO" fatalPattern="FATAL" domainMode="2" m3="Level" m5="Thread" m7="Message" m9="Logger" nameMode="2" noOfColumns="14" mode="2" namePattern="modules" domainUnit="ms" tagSource="3" description="CSV reader for log4j CSV format with timestamp, level, thread, message, and logger hierarchy" errorPattern="ERROR" name1Source="5" sepComma="true" hasLabels="false" sepSemi="false">
+        <properties len="3">
+            <domainBase>ms</domainBase>
+            <charSet>UTF-8</charSet>
+            <relativeDomain>true</relativeDomain>
+        </properties>
+    </reader.csv>
+    <reader.log.yaml name="Log4j YAML Reader" namePattern="testi" description="YAML reader for log4j YAML format with timestamp, level, thread, message, and logger hierarchy">
+        <properties len="2">
+            <charSet>UTF-8</charSet>
+            <relativeDomain>true</relativeDomain>
+        </properties>
+        <reader.log.yaml.option name="Event" tracePattern="TRACE" warningPattern="WARN" debugPattern="DEBUG" action="1" s1="4" s2="4" s3="3" s4="4" infoPattern="INFO" fatalPattern="FATAL" m1="Level" m2="Logger" m3="Message" m4="Thread" nameMode="1" tagSource="1" values="level,loggerName,message,thread" description="Log4j YAML event with level, logger, message, thread" errorPattern="ERROR" name1Source="2"/>
+        <reader.log.yaml.option name="Timestamp" domainSource="1" path="instant" action="2" domain2Mode="2" domain2Unit="ns" domainMode="2" domain2Source="2" domainUnit="s" values="epochSecond,nanoOfSecond" description="Timestamp from instant object"/>
+        <serializer.configuration.default name="Configuration"/>
+    </reader.log.yaml>
+</serializers>

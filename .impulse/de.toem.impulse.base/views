@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<views name="Views">
+    <view name="logs1">
+        <view.signal name="adc-01" primarySource="accel/adc-01"/>
+        <view.signal name="usb-01" primarySource="accel/usb-01"/>
+        <view.signal name="ui-01" primarySource="accel/ui-01"/>
+        <view.signal name="gpio-01" primarySource="accel/gpio-01"/>
+        <view.signal name="stor-01" primarySource="accel/stor-01"/>
+        <view.signal name="ml-01" primarySource="accel/ml-01"/>
+        <view.signal name="net-01" primarySource="base/net-01"/>
+        <view.signal name="log-01" primarySource="base/log-01"/>
+        <view.signal name="net-02" primarySource="base/net-02"/>
+        <view.signal name="bl-01" primarySource="base/bl-01"/>
+        <view.signal name="ota-01" primarySource="base/ota-01"/>
+        <view.signal name="net-03" primarySource="base/net-03"/>
+        <view.signal name="rtos-01" primarySource="base/rtos-01"/>
+        <view.signal name="diag-01" primarySource="base/diag-01"/>
+        <view.signal name="sens-01" primarySource="sensors/sens-01"/>
+        <view.signal name="sens-03" primarySource="sensors/sens-03"/>
+        <view.signal name="sec-01" primarySource="sensors/sec-01"/>
+        <view.signal name="sens-02" primarySource="sensors/sens-02"/>
+        <view.signal name="wd-01" primarySource="sensors/wd-01"/>
+        <view.signal name="ecu-01" primarySource="ecu/ecu-01"/>
+        <view.signal name="ecu-02" primarySource="ecu/ecu-02"/>
+        <view.cursor name="A"/>
+        <view.cursor name="B" colorIdx="1"/>
+        <view.axis name="Primary Axis"/>
+        <view.axis name="Secondary Axis"/>
+    </view>
+    <view name="logs2">
+        <view.signal name="UI_CONTROLLER" primarySource="UI_CONTROLLER"/>
+        <view.signal name="SECURITY_MODULE" primarySource="SECURITY_MODULE"/>
+        <view.signal name="ECU_COMM_CAN" primarySource="ECU_COMM_CAN"/>
+        <view.signal name="SENSOR_GPS" primarySource="SENSOR_GPS"/>
+        <view.signal name="ADC_FRONTEND" primarySource="ADC_FRONTEND"/>
+        <view.signal name="LOGGER_SERVICE" primarySource="LOGGER_SERVICE"/>
+        <view.signal name="ECU_COMM_UART" primarySource="ECU_COMM_UART"/>
+        <view.signal name="WATCHDOG_TIMER" primarySource="WATCHDOG_TIMER"/>
+        <view.signal name="NETWORK_IFACE" primarySource="NETWORK_IFACE"/>
+        <view.signal name="STORAGE_CTRL" primarySource="STORAGE_CTRL"/>
+        <view.signal name="RTOS_SCHED" primarySource="RTOS_SCHED"/>
+        <view.signal name="USB_HOST" primarySource="USB_HOST"/>
+        <view.signal name="BLE_MODULE" primarySource="BLE_MODULE"/>
+        <view.signal name="SENSOR_HUMID" primarySource="SENSOR_HUMID"/>
+        <view.signal name="OTA_MANAGER" primarySource="OTA_MANAGER"/>
+        <view.signal name="SENSOR_ACCEL" primarySource="SENSOR_ACCEL"/>
+        <view.signal name="ECU_SENSOR_PRESS" primarySource="ECU_SENSOR_PRESS"/>
+        <view.signal name="GPIO_EXPANDER" primarySource="GPIO_EXPANDER"/>
+        <view.signal name="WIFI_MODULE" primarySource="WIFI_MODULE"/>
+        <view.signal name="ECU_SENSOR_TEMP" primarySource="ECU_SENSOR_TEMP"/>
+        <view.signal name="RTOS_IO" primarySource="RTOS_IO"/>
+        <view.signal name="ECU_PWR" primarySource="ECU_PWR"/>
+        <view.signal name="BOOTLOADER" primarySource="BOOTLOADER"/>
+        <view.signal name="ML_PROCESSOR" primarySource="ML_PROCESSOR"/>
+        <view.signal name="DIAGNOSTICS" primarySource="DIAGNOSTICS"/>
+        <view.cursor name="A"/>
+        <view.cursor name="B" colorIdx="1"/>
+        <view.axis name="Primary Axis"/>
+        <view.axis name="Secondary Axis"/>
+    </view>
+    <view name="system">
+        <view.cursor name="A"/>
+        <view.cursor name="B" colorIdx="1"/>
+        <view.axis name="Primary Axis"/>
+        <view.axis name="Secondary Axis"/>
+        <view.folder name="accel" primarySource="ffm include/accel">
+            <view.signal name="adc-01" primarySource="ffm include/accel/adc-01"/>
+            <view.signal name="usb-01" primarySource="ffm include/accel/usb-01"/>
+            <view.signal name="ui-01" primarySource="ffm include/accel/ui-01"/>
+            <view.signal name="gpio-01" primarySource="ffm include/accel/gpio-01"/>
+            <view.signal name="stor-01" primarySource="ffm include/accel/stor-01"/>
+            <view.signal name="ml-01" primarySource="ffm include/accel/ml-01"/>
+        </view.folder>
+        <view.folder name="base" primarySource="ffm include/base">
+            <view.signal name="net-01" primarySource="ffm include/base/net-01"/>
+            <view.signal name="log-01" primarySource="ffm include/base/log-01"/>
+            <view.signal name="net-02" primarySource="ffm include/base/net-02"/>
+            <view.signal name="bl-01" primarySource="ffm include/base/bl-01"/>
+            <view.signal name="ota-01" primarySource="ffm include/base/ota-01"/>
+            <view.signal name="net-03" primarySource="ffm include/base/net-03"/>
+            <view.signal name="rtos-01" primarySource="ffm include/base/rtos-01"/>
+            <view.signal name="diag-01" primarySource="ffm include/base/diag-01"/>
+        </view.folder>
+        <view.folder name="sensors" primarySource="ffm include/sensors">
+            <view.signal name="sens-01" primarySource="ffm include/sensors/sens-01"/>
+            <view.signal name="sens-03" primarySource="ffm include/sensors/sens-03"/>
+            <view.signal name="sec-01" primarySource="ffm include/sensors/sec-01"/>
+            <view.signal name="sens-02" primarySource="ffm include/sensors/sens-02"/>
+            <view.signal name="wd-01" primarySource="ffm include/sensors/wd-01"/>
+        </view.folder>
+        <view.folder name="ecu" primarySource="ffm include/ecu">
+            <view.signal name="ecu-01" primarySource="ffm include/ecu/ecu-01"/>
+            <view.signal name="ecu-02" primarySource="ffm include/ecu/ecu-02"/>
+        </view.folder>
+        <view.folder name="hwinst" primarySource="hwinst Include/hwinst">
+            <view.folder name="base" primarySource="hwinst Include/hwinst/base">
+                <view.signal name="afo" primarySource="hwinst Include/hwinst/base/afo" description="Log4j pattern: [Level] Date Time Logger Method - Message"/>
+                <view.signal name="bfo2" primarySource="hwinst Include/hwinst/base/bfo2" description="Log4j pattern: [Level] Date Time Logger Method - Message"/>
+                <view.signal name="bfo" primarySource="hwinst Include/hwinst/base/bfo" description="Log4j pattern: [Level] Date Time Logger Method - Message"/>
+            </view.folder>
+        </view.folder>
+        <view.cursor name="C" colorIdx="2"/>
+    </view>
+    <view name="hwinst">
+        <view.signal name="afo" primarySource="hwinst/base/afo" description="Log4j pattern: [Level] Date Time Logger Method - Message"/>
+        <view.signal name="bfo2" primarySource="hwinst/base/bfo2" description="Log4j pattern: [Level] Date Time Logger Method - Message"/>
+        <view.signal name="bfo" primarySource="hwinst/base/bfo" description="Log4j pattern: [Level] Date Time Logger Method - Message"/>
+        <view.cursor name="A"/>
+        <view.cursor name="B" colorIdx="1"/>
+        <view.axis name="Primary Axis"/>
+        <view.axis name="Secondary Axis"/>
+        <view.signal name="all fatal" iconId="ri-error-warning-fill" description="Log4j pattern: [Level] Date Time Logger Method - Message" induceProducer="de.toem.impulse.processor.expressionFilter" colorIdx="23">
+            <induceProperties len="1">
+                <expression>s0.getTag()==1</expression>
+            </induceProperties>
+            <view.source name="afo" reference="//view/afo"/>
+            <view.source name="bfo2" reference="//view/bfo2"/>
+            <view.source name="bfo" reference="//view/bfo"/>
+        </view.signal>
+        <view.signal name="bfo2 wave" primarySource="hwinst/base/bfo2" description="Log4j pattern: [Level] Date Time Logger Method - Message" induceProducer="de.toem.impulse.processor.expression" preferedHeight="231" colorIdx="9">
+            <induceProperties len="3">
+                <expression>var match =  s0.Message &amp;amp; &amp;quot;-?[0-9.]+&amp;quot;;&lt;br/&gt;return match.find() ? Double.parseDouble(match.group()):null; &lt;br/&gt;</expression>
+                <hideIdentical>false</hideIdentical>
+                <sampleType>3</sampleType>
+            </induceProperties>
+        </view.signal>
+        <view.signal name="bfo2 wave integrated" primarySource="//view/bfo2 wave" description="Log4j pattern: [Level] Date Time Logger Method - Message" induceProducer="de.toem.impulse.processor.expression#TrapIntegration" preferedHeight="155" colorIdx="13" combine="1">
+            <induceProperties len="2">
+                <hideIdentical>false</hideIdentical>
+                <sampleType>3</sampleType>
+            </induceProperties>
+            <diagramProperties len="1">
+                <interpolated>true</interpolated>
+            </diagramProperties>
+        </view.signal>
+        <view.signal name="afo state5" primarySource="hwinst/base/afo" description="Log4j pattern: [Level] Date Time Logger Method - Message" diagram="de.toem.impulse.diagram.gantt" induceProducer="de.toem.impulse.processor.expression">
+            <induceProperties len="2">
+                <expression>return s0.Message &amp;amp;&amp;amp; &amp;quot;x2apic enabled&amp;quot; ? 1 : (s0.Message &amp;amp;&amp;amp; &amp;quot;5 disabled&amp;quot; ? 0:null);&lt;br/&gt;</expression>
+                <sampleType>2</sampleType>
+            </induceProperties>
+            <diagramProperties len="2">
+                <multiColor>false</multiColor>
+                <valueFormat>label/1:on</valueFormat>
+            </diagramProperties>
+        </view.signal>
+        <view.signal name="afo state6" primarySource="hwinst/base/afo" description="Log4j pattern: [Level] Date Time Logger Method - Message" diagram="de.toem.impulse.diagram.gantt" induceProducer="de.toem.impulse.processor.expression" colorIdx="5">
+            <induceProperties len="2">
+                <expression>return s0.Message &amp;amp;&amp;amp; &amp;quot;x2apic enabled&amp;quot; ? 1 : (s0.Message &amp;amp;&amp;amp; &amp;quot;6 disabled&amp;quot; ? 0:null);</expression>
+                <sampleType>2</sampleType>
+            </induceProperties>
+            <diagramProperties len="2">
+                <multiColor>false</multiColor>
+                <valueFormat>label/1:on</valueFormat>
+            </diagramProperties>
+        </view.signal>
+        <view.signal name="afo state7" primarySource="hwinst/base/afo" description="Log4j pattern: [Level] Date Time Logger Method - Message" diagram="de.toem.impulse.diagram.gantt" induceProducer="de.toem.impulse.processor.expression" colorIdx="11">
+            <induceProperties len="2">
+                <expression>return s0.Message &amp;amp;&amp;amp; &amp;quot;x2apic enabled&amp;quot; ? 1 : (s0.Message &amp;amp;&amp;amp; &amp;quot;7 disabled&amp;quot; ? 0:null);</expression>
+                <sampleType>2</sampleType>
+            </induceProperties>
+            <diagramProperties len="2">
+                <multiColor>false</multiColor>
+                <valueFormat>label/1:on</valueFormat>
+            </diagramProperties>
+        </view.signal>
+        <view.signal name="afo state8" primarySource="hwinst/base/afo" description="Log4j pattern: [Level] Date Time Logger Method - Message" diagram="de.toem.impulse.diagram.gantt" induceProducer="de.toem.impulse.processor.expression" colorIdx="0">
+            <induceProperties len="2">
+                <expression>return s0.Message &amp;amp;&amp;amp; &amp;quot;x2apic enabled&amp;quot; ? 1 : (s0.Message &amp;amp;&amp;amp; &amp;quot;8 disabled&amp;quot; ? 0:null);</expression>
+                <sampleType>2</sampleType>
+            </induceProperties>
+            <diagramProperties len="2">
+                <multiColor>false</multiColor>
+                <valueFormat>label/1:on</valueFormat>
+            </diagramProperties>
+        </view.signal>
+        <view.signal name="bfo ACPI" primarySource="hwinst/base/bfo" description="Log4j pattern: [Level] Date Time Logger Method - Message" induceProducer="de.toem.impulse.processor.expressionFilter" colorIdx="3">
+            <induceProperties len="1">
+                <expression>s0.Message.contains(&amp;quot;ACPI&amp;quot;)</expression>
+            </induceProperties>
+        </view.signal>
+        <view.signal name="afo Levels" primarySource="hwinst/base/afo" description="Log4j pattern: [Level] Date Time Logger Method - Message" diagram="de.toem.impulse.diagram.chart.pie" induceProducer="de.toem.impulse.processor.enumDistribution" preferedHeight="118" combine="1">
+            <induceProperties len="1">
+                <member>Level</member>
+            </induceProperties>
+            <diagramProperties len="2">
+                <cutout>true</cutout>
+                <legend>true</legend>
+            </diagramProperties>
+        </view.signal>
+        <view.signal name="bfo Levels" primarySource="hwinst/base/bfo" description="Log4j pattern: [Level] Date Time Logger Method - Message" diagram="de.toem.impulse.diagram.chart.pie" induceProducer="de.toem.impulse.processor.enumDistribution" preferedHeight="118" combine="1">
+            <induceProperties len="1">
+                <member>Level</member>
+            </induceProperties>
+            <diagramProperties len="2">
+                <cutout>true</cutout>
+                <legend>true</legend>
+            </diagramProperties>
+        </view.signal>
+        <view.signal name="bfo2 Levels" primarySource="hwinst/base/bfo2" description="Log4j pattern: [Level] Date Time Logger Method - Message" diagram="de.toem.impulse.diagram.chart.pie" induceProducer="de.toem.impulse.processor.enumDistribution" preferedHeight="118" combine="1">
+            <induceProperties len="1">
+                <member>Level</member>
+            </induceProperties>
+            <diagramProperties len="2">
+                <cutout>true</cutout>
+                <legend>true</legend>
+            </diagramProperties>
+        </view.signal>
+    </view>
+    <view name="modules">
+        <view.signal name="ThreadA" primarySource="ThreadA"/>
+        <view.signal name="ThreadB" primarySource="ThreadB"/>
+        <view.signal name="main" primarySource="main"/>
+        <view.cursor name="A"/>
+        <view.cursor name="B" colorIdx="1"/>
+        <view.axis name="Primary Axis"/>
+        <view.axis name="Secondary Axis"/>
+        <view.signal name="Combined" induceProducer="de.toem.impulse.processor.expressionFilter">
+            <view.source name="ThreadA" reference="ThreadA"/>
+            <view.source name="ThreadB" reference="ThreadB"/>
+            <view.source name="main" reference="main"/>
+        </view.signal>
+        <view.signal name="Distribiution" primarySource="//view/Combined" induceProducer="de.toem.impulse.processor.enumDistribution">
+            <induceProperties len="1">
+                <member>TAG</member>
+            </induceProperties>
+        </view.signal>
+        <view.signal name="Distibution Bar" primarySource="//view/Distribiution" diagram="de.toem.impulse.diagram.chart.bar" preferedHeight="212"/>
+        <view.signal name="Distibution Radar" primarySource="//view/Distribiution" diagram="de.toem.impulse.diagram.chart.radar" preferedHeight="160" combine="1">
+            <diagramProperties len="0"/>
+        </view.signal>
+        <view.signal name="main Wave" primarySource="main" description="Log4j pattern: [Level] Date Time Logger Method - Message" induceProducer="de.toem.impulse.processor.expression" preferedHeight="165" colorIdx="9">
+            <induceProperties len="3">
+                <expression>var match =  s0.Message &amp;amp; &amp;quot;Wave (-?[0-9.]+)&amp;quot;;&lt;br/&gt;return match != null &amp;amp;&amp;amp; match.find() ? Utils.parseDouble(match.group(1),0.0):null; &lt;br/&gt;</expression>
+                <hideIdentical>false</hideIdentical>
+                <sampleType>3</sampleType>
+            </induceProperties>
+            <diagramProperties len="4">
+                <interpolated>true</interpolated>
+                <annotated>true</annotated>
+                <scale>true</scale>
+                <scaleType>1</scaleType>
+            </diagramProperties>
+        </view.signal>
+        <view.signal name="main Wave Stat" primarySource="//view/main Wave" diagram="de.toem.impulse.diagram.chart.bar" induceProducer="de.toem.impulse.processor.floatStatistics" preferedHeight="305">
+            <induceProperties len="8">
+                <aggPeakToPeak>true</aggPeakToPeak>
+                <aggRms>true</aggRms>
+                <aggStd>true</aggStd>
+                <aggVar>true</aggVar>
+                <domainRate>1s</domainRate>
+            </induceProperties>
+            <diagramProperties len="4">
+                <stacked>true</stacked>
+                <transposed>true</transposed>
+                <legend>true</legend>
+            </diagramProperties>
+        </view.signal>
+    </view>
+    <view name="testi">
+        <view.signal name="PCI main" primarySource="de.toem.impulse.test.primary.Log1" description="Log4j YAML event with level, logger, message, thread" induceProducer="de.toem.impulse.processor.expressionFilter">
+            <induceProperties len="1">
+                <expression>s0.Message != null &amp;amp;&amp;amp; (s0.Message &amp;amp;&amp;amp; &amp;quot;^PCI&amp;quot;)</expression>
+            </induceProperties>
+        </view.signal>
+        <view.cursor name="A"/>
+        <view.cursor name="B" colorIdx="1"/>
+        <view.axis name="Primary Axis"/>
+        <view.axis name="Secondary Axis"/>
+        <view.signal name="PCI cache" primarySource="//view/PCI main" induceProducer="de.toem.impulse.processor.expression" preferedHeight="133" colorIdx="9">
+            <induceProperties len="2">
+                <expression>var match =  s0.Message &amp;amp; &amp;quot;-?[0-9.]+&amp;quot;;&lt;br/&gt;return match.find() ? Double.parseDouble(match.group()):null; &lt;br/&gt;</expression>
+                <sampleType>3</sampleType>
+            </induceProperties>
+        </view.signal>
+        <view.signal name="RAPL overflow" primarySource="de.toem.impulse.test.primary.Log1" description="&lt;br&gt;" induceProducer="de.toem.impulse.processor.expressionFilter">
+            <induceProperties len="1">
+                <expression>s0.Message != null &amp;amp;&amp;amp; (s0.Message &amp;amp;&amp;amp; &amp;quot;^RAPL.*ovfl&amp;quot;)</expression>
+            </induceProperties>
+        </view.signal>
+        <view.signal name="RAPL size" primarySource="//view/RAPL overflow" induceProducer="de.toem.impulse.processor.expression" preferedHeight="133" colorIdx="9">
+            <induceProperties len="2">
+                <expression>var match =  s0.Message &amp;amp; &amp;quot;-?[0-9.]+&amp;quot;;&lt;br/&gt;return match.find() ? Double.parseDouble(match.group()):null; &lt;br/&gt;</expression>
+                <sampleType>3</sampleType>
+            </induceProperties>
+            <diagramProperties len="1">
+                <annotated>true</annotated>
+            </diagramProperties>
+        </view.signal>
+        <view.signal name="e820" primarySource="de.toem.impulse.test.primary.Log1" description="&lt;br&gt;" induceProducer="de.toem.impulse.processor.expressionFilter">
+            <induceProperties len="1">
+                <expression>s0.Message != null &amp;amp;&amp;amp; (s0.Message &amp;amp;&amp;amp; &amp;quot;^e820&amp;quot;)</expression>
+            </induceProperties>
+        </view.signal>
+        <view.signal name="e820 Address" primarySource="//view/e820" induceProducer="de.toem.impulse.processor.expression" preferedHeight="133" colorIdx="9">
+            <induceProperties len="2">
+                <expression>var match =  s0.Message &amp;amp; &amp;quot;0x[0-9abcdef]+&amp;quot;;&lt;br/&gt;return match.find() ? Utils.parseLong(match.group(0),0l):null; &lt;br/&gt;</expression>
+                <sampleType>2</sampleType>
+            </induceProperties>
+            <diagramProperties len="3">
+                <valueFormat>hex</valueFormat>
+                <columnValueFormat>hex</columnValueFormat>
+                <annotated>true</annotated>
+            </diagramProperties>
+        </view.signal>
+        <view.signal name="e820 End Address" primarySource="//view/e820" induceProducer="de.toem.impulse.processor.expression" preferedHeight="133" colorIdx="9">
+            <induceProperties len="2">
+                <expression>var match =  s0.Message &amp;amp; &amp;quot;-(0x[0-9abcdef]+)&amp;quot;;&lt;br/&gt;return match.find() ? Utils.parseLong(match.group(1),0l):null; &lt;br/&gt;</expression>
+                <sampleType>2</sampleType>
+            </induceProperties>
+            <diagramProperties len="3">
+                <valueFormat>hex</valueFormat>
+                <columnValueFormat>hex</columnValueFormat>
+                <annotated>true</annotated>
+            </diagramProperties>
+        </view.signal>
+        <view.signal name="e820 Size" diagram="de.toem.impulse.diagram.line" induceProducer="de.toem.impulse.processor.expression" preferedHeight="242">
+            <induceProperties len="1">
+                <expression>*s2-*s1+1</expression>
+            </induceProperties>
+            <diagramProperties len="1">
+                <columnValueFormat>hex</columnValueFormat>
+            </diagramProperties>
+            <view.source name="e820 Address" reference="//view/e820 Address"/>
+            <view.source name="e820 End Address" reference="//view/e820 End Address"/>
+        </view.signal>
+        <view.signal name="e820 Size Stat" primarySource="//view/e820 Size" diagram="de.toem.impulse.diagram.chart.bar" induceProducer="de.toem.impulse.processor.floatStatistics" preferedHeight="198">
+            <induceProperties len="2">
+                <aggRms>true</aggRms>
+                <aggStd>true</aggStd>
+            </induceProperties>
+            <diagramProperties len="1">
+                <transposed>true</transposed>
+            </diagramProperties>
+        </view.signal>
+    </view>
+</views>

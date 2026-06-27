@@ -1,0 +1,11 @@
+{
+  "name": "impulse Playground",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "toem-de.impulse",
+        "toem-de.log-reader"
+      ]
+    }
+  }
+}
