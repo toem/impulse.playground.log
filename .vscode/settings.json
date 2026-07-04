@@ -30,5 +30,6 @@
         "*.xml": "de.toem.impulse.editor.viewer",
         "*.log": "de.toem.impulse.editor.viewer"
     },
-    "impulse.xdebugger": false
+    "impulse.xdebugger": false,
+    "workbench.colorTheme": "Dark+"
 }

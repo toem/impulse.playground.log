@@ -135,7 +135,9 @@ ts=2026-06-02T12:25:28.351270Z sev=critical src=SENSOR_ACCEL id=EVT_010 componen
             <charSet>UTF-8</charSet>
             <relativeDomain>true</relativeDomain>
         </properties>
-        <reader.log.pattern.option name="Event" domainSource="1" warningPattern="WARNING" dateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'" action="1" s1="2" s2="3" s3="4" s4="5" pattern="([^\s]+)\s+\[(\w+)\]\s+([^:]+):\s+(.*?)\s+\(id=([^)]+)\)" fatalPattern="CRITICAL" domainMode="3" m1="Timestamp" m2="Level" m3="Component" m4="Message" m5="EventID" nameMode="1" domainUnit="us" tagSource="2" errorPattern="ERROR" name1Source="3"/>
+        <reader.log.pattern.option name="Event" domainSource="1" warningPattern="WARNING" dateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'" action="1" s1="2" s2="3" s3="4" s4="5" pattern="([^\s]+)\s+\[(\w+)\]\s+([^:]+):\s+(.*?)\s+\(id=([^)]+)\)" fatalPattern="CRITICAL" domainMode="3" m1="Timestamp" m2="Level" m3="Component" m4="Message" m5="EventID" nameMode="1" domainUnit="us" tagSource="2" errorPattern="ERROR" name1Source="3">
+            <example>2026-06-02T12:25:28.307722Z [INFO] ECU_SENSOR_PRESS: UART {resource} TX started, 102 bytes (id=EVT_181)&lt;br/&gt;2026-06-02T12:25:28.307772Z [INFO] STORAGE_CTRL: DMA buffer freed from 0xa7d7 (id=EVT_089)&lt;br/&gt;2026-06-02T12:25:28.307794Z [INFO] ECU_SENSOR_TEMP: Prefetch hint issued for 0x8698 (id=EVT_093)&lt;br/&gt;</example>
+        </reader.log.pattern.option>
     </reader.log.pattern>
     <reader.log.pattern name="Syslog RFC3164 Reader" namePattern="syslog3164.log" description="Syslog RFC3164 with module and level extraction">
         <properties len="1">
@@ -215,4 +217,16 @@ ts=2026-06-02T12:25:28.351270Z sev=critical src=SENSOR_ACCEL id=EVT_010 componen
         <reader.log.yaml.option name="Timestamp" domainSource="1" path="instant" action="2" domain2Mode="2" domain2Unit="ns" domainMode="2" domain2Source="2" domainUnit="s" values="epochSecond,nanoOfSecond" description="Timestamp from instant object"/>
         <serializer.configuration.default name="Configuration"/>
     </reader.log.yaml>
+    <reader.log.pattern name="ECU System Log Reader">
+        <properties len="2">
+            <domainBase>us</domainBase>
+            <enabled>true</enabled>
+        </properties>
+        <reader.log.pattern.option name="Event" domainSource="1" warningPattern="WARNING|WARN" dateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'" action="1" s2="4" s3="4" s4="3" s5="4" pattern="(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z) \[(\w+)\] ([\w_]+): (.*) \(id=(EVT_\d+)\)" fatalPattern="CRITICAL|FATAL" domainMode="3" m1="Timestamp" m2="Level" m3="Component" m4="Message" m5="EventID" nameMode="1" tagSource="2" description="ECU system log event" errorPattern="ERROR" name1Source="3">
+            <example>2026-06-02T12:25:28.307722Z [INFO] ECU_SENSOR_PRESS: UART {resource} TX started, 102 bytes (id=EVT_181)
+2026-06-02T12:25:28.307870Z [ERROR] STORAGE_CTRL: Sensor T1 fault code=0xab54 (id=EVT_005)
+2026-06-02T12:25:28.308088Z [CRITICAL] ML_PROCESSOR: Temperature exceeded threshold: emergency shutdown (id=EVT_024)
+2026-06-02T12:25:28.308120Z [WARNING] GPIO_EXPANDER: Memory low: 18.54MB remaining (id=EVT_009)</example>
+        </reader.log.pattern.option>
+    </reader.log.pattern>
 </serializers>

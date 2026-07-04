@@ -58,7 +58,7 @@
         <view.axis name="Primary Axis"/>
         <view.axis name="Secondary Axis"/>
     </view>
-    <view name="system">
+    <view name="system" pattern="system">
         <view.cursor name="A"/>
         <view.cursor name="B" colorIdx="1"/>
         <view.axis name="Primary Axis"/>
@@ -101,7 +101,7 @@
         </view.folder>
         <view.cursor name="C" colorIdx="2"/>
     </view>
-    <view name="hwinst">
+    <view name="hwinst" pattern="hwinst">
         <view.signal name="afo" primarySource="hwinst/base/afo" description="Log4j pattern: [Level] Date Time Logger Method - Message"/>
         <view.signal name="bfo2" primarySource="hwinst/base/bfo2" description="Log4j pattern: [Level] Date Time Logger Method - Message"/>
         <view.signal name="bfo" primarySource="hwinst/base/bfo" description="Log4j pattern: [Level] Date Time Logger Method - Message"/>
@@ -178,6 +178,12 @@
                 <expression>s0.Message.contains(&amp;quot;ACPI&amp;quot;)</expression>
             </induceProperties>
         </view.signal>
+        <view.signal name="bfo ACPI timing" iconId="ri-calculator-line" primarySource="//view/bfo ACPI" description="Log4j pattern: [Level] Date Time Logger Method - Message" induceProducer="de.toem.impulse.processor.expression" preferedHeight="127" colorIdx="3">
+            <induceProperties len="2">
+                <expression>var last := null;&lt;br/&gt;var current = s0.getPosition();&lt;br/&gt;var result = (last != null) ? current -last:null;&lt;br/&gt;last=current;&lt;br/&gt;return result != null ? result.convertTo(TimeBase.ms):null;</expression>
+                <sampleType>3</sampleType>
+            </induceProperties>
+        </view.signal>
         <view.signal name="afo Levels" primarySource="hwinst/base/afo" description="Log4j pattern: [Level] Date Time Logger Method - Message" diagram="de.toem.impulse.diagram.chart.pie" induceProducer="de.toem.impulse.processor.enumDistribution" preferedHeight="118" combine="1">
             <induceProperties len="1">
                 <member>Level</member>
@@ -206,7 +212,7 @@
             </diagramProperties>
         </view.signal>
     </view>
-    <view name="modules">
+    <view name="modules" pattern="modules">
         <view.signal name="ThreadA" primarySource="ThreadA"/>
         <view.signal name="ThreadB" primarySource="ThreadB"/>
         <view.signal name="main" primarySource="main"/>
@@ -219,13 +225,13 @@
             <view.source name="ThreadB" reference="ThreadB"/>
             <view.source name="main" reference="main"/>
         </view.signal>
-        <view.signal name="Distribiution" primarySource="//view/Combined" induceProducer="de.toem.impulse.processor.enumDistribution">
+        <view.signal name="Distribiution" primarySource="//view/Combined" induceProducer="de.toem.impulse.processor.enumDistribution" preferedHeight="38">
             <induceProperties len="1">
                 <member>TAG</member>
             </induceProperties>
         </view.signal>
         <view.signal name="Distibution Bar" primarySource="//view/Distribiution" diagram="de.toem.impulse.diagram.chart.bar" preferedHeight="212"/>
-        <view.signal name="Distibution Radar" primarySource="//view/Distribiution" diagram="de.toem.impulse.diagram.chart.radar" preferedHeight="160" combine="1">
+        <view.signal name="Distibution Radar" primarySource="//view/Distribiution" diagram="de.toem.impulse.diagram.chart.radar" preferedHeight="116" combine="1">
             <diagramProperties len="0"/>
         </view.signal>
         <view.signal name="main Wave" primarySource="main" description="Log4j pattern: [Level] Date Time Logger Method - Message" induceProducer="de.toem.impulse.processor.expression" preferedHeight="165" colorIdx="9">
@@ -241,22 +247,22 @@
                 <scaleType>1</scaleType>
             </diagramProperties>
         </view.signal>
-        <view.signal name="main Wave Stat" primarySource="//view/main Wave" diagram="de.toem.impulse.diagram.chart.bar" induceProducer="de.toem.impulse.processor.floatStatistics" preferedHeight="305">
-            <induceProperties len="8">
+        <view.signal name="main Wave Stat" primarySource="//view/main Wave" diagram="de.toem.impulse.diagram.chart.bar" induceProducer="de.toem.impulse.processor.floatStatistics" preferedHeight="337">
+            <induceProperties len="5">
                 <aggPeakToPeak>true</aggPeakToPeak>
                 <aggRms>true</aggRms>
                 <aggStd>true</aggStd>
                 <aggVar>true</aggVar>
                 <domainRate>1s</domainRate>
             </induceProperties>
-            <diagramProperties len="4">
+            <diagramProperties len="3">
                 <stacked>true</stacked>
                 <transposed>true</transposed>
                 <legend>true</legend>
             </diagramProperties>
         </view.signal>
     </view>
-    <view name="testi">
+    <view name="testi" pattern="testi">
         <view.signal name="PCI main" primarySource="de.toem.impulse.test.primary.Log1" description="Log4j YAML event with level, logger, message, thread" induceProducer="de.toem.impulse.processor.expressionFilter">
             <induceProperties len="1">
                 <expression>s0.Message != null &amp;amp;&amp;amp; (s0.Message &amp;amp;&amp;amp; &amp;quot;^PCI&amp;quot;)</expression>
@@ -323,7 +329,7 @@
             <view.source name="e820 Address" reference="//view/e820 Address"/>
             <view.source name="e820 End Address" reference="//view/e820 End Address"/>
         </view.signal>
-        <view.signal name="e820 Size Stat" primarySource="//view/e820 Size" diagram="de.toem.impulse.diagram.chart.bar" induceProducer="de.toem.impulse.processor.floatStatistics" preferedHeight="198">
+        <view.signal name="e820 Size Stat" primarySource="//view/e820 Size" diagram="de.toem.impulse.diagram.chart.bar" induceProducer="de.toem.impulse.processor.floatStatistics" preferedHeight="248">
             <induceProperties len="2">
                 <aggRms>true</aggRms>
                 <aggStd>true</aggStd>

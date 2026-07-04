@@ -1,17 +1,26 @@
 # impulse Log Playground
 
-A compact playground to explore impulse core features: records, signals, expressions, processing, and views. It ships sample data in three formats plus ready-to-use starter views.
+Welcome to impulse. This is a playground to learn how to work with log data—start by opening a sample file, explore the starter views, and discover what impulse can do. Sample data spans 12 different logging formats (JSON, XML, YAML, plain text, logfmt, syslog, GELF, Log4j, SystemC, and more) with pre-configured views showing filtering, extraction, state detection, and analysis techniques.
 
 ![Playground overview](images/sandbox.png)
 
-## Introduction to impulse
+## About impulse
 
-impulse is a visualization and analysis workbench for signals from logs, traces, and simulations. It helps you inspect large datasets efficiently and tailor presentations for your workflow.
+**impulse** is a powerful visualization and analysis workbench designed to help engineers understand, analyze, and debug complex semiconductor and multi-core software systems. It provides seamless integration into IDE frameworks and enables interoperability with a growing set of extensions, such as language IDEs and reporting tools.
+
+**impulse** is based on a modular framework designed to unify the handling of signal and measurement data from diverse sources. It provides a robust infrastructure for reading, writing, analyzing, and visualizing signals, supporting both simple and highly structured data. impulse's extensible architecture allows developers to add support for new data formats by implementing custom readers and writers, making it a versatile tool for engineers, scientists, and developers.
+
+### Terminology ### 
 
 - Records: Hierarchical containers with scopes and elements (signals, includes, analysis, interfaces).  
 - Signals: Sequences of samples along a domain (typically time). Supported types include logic, float, integer, enum/event, text, array, struct, and binary.  
 - Views: Reusable presentations that combine signals, folders, and diagrams (line, gantt, event, charts). Views support multiple axes and cursors. Processing is on demand—only visible parts are computed, and collapsed folders don't trigger processing.  
 - Processing & automation: Readers/producers build records; processors and expressions derive or filter signals; value formats and labels control textual rendering.
+
+
+## About Logging
+
+Engineers add logging to embedded systems to observe behavior, debug problems, and understand what went wrong. They face a fundamental trade-off: logging adds visibility but consumes resources—CPU, memory, storage, power. On resource-constrained devices, engineers choose minimal logging patterns (sprintf to UART); on networked systems, they prefer structured formats for easier cloud analysis. The reality: most systems combine multiple approaches—each module chooses what works for its constraints and workflow. Engineers then struggle to correlate events across these heterogeneous sources, making unified log analysis the missing link for efficient debugging.
 
 ## What's Here
 
@@ -22,7 +31,7 @@ impulse is a visualization and analysis workbench for signals from logs, traces,
 
 Embedded systems use different log formats depending on constraints and tooling. Two main camps:
 
-**Pattern-based (plain text, logfmt, syslog)**  
+**Pattern-based (plain text, logfmt, syslog, ...)**  
 ✓ Minimal overhead—just sprintf() to a buffer  
 ✓ Human-readable without tools  
 ✓ Small footprint, perfect for resource-constrained devices  
