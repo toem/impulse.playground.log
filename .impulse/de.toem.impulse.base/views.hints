@@ -1,5 +1,5 @@
 #Hints for element views
-#Fri Jul 03 13:58:45 CEST 2026
+#Mon Jul 06 15:46:14 CEST 2026
 ?hwinstACTIVECURSOR=A
 ?testiACTIVE_AXISDOMAIN=Time
 ?system/base?EXPANDED=true
@@ -7,7 +7,7 @@
 dialog.plot.visualisation.expand=true
 ?system/BPOSITION=1156us
 ?modules/Primary\ AxisFACTOR.Time.0=4600us
-?logs2/Primary\ AxisOFFSET.Time.0=1780396235721900us
+?logs2/Primary\ AxisOFFSET.Time.0=-12590us
 ?logs1/BPOSITION=13800us
 ?hwinst/Primary\ AxisOFFSET.Time.0=0us
 ?modules/Primary\ AxisOFFSET.Time.0=0us
@@ -22,18 +22,18 @@ dialog.plot.visualisation.expand=true
 dialog.plot.additional.expand=false
 ?hwinst/APOSITION=3488ms
 ?testiACTIVE_AXIS=Primary Axis
-?logs1/Primary\ AxisFACTOR.Time.0=3200ns
+?logs1/Primary\ AxisFACTOR.Time.0=61us
 ?testiACTIVECURSOR=A
 ?modulesACTIVECURSOR=A
 induceProperties.tab=0
 ?system?ACTIVECURSOR=A
 ?myNewPlain(1)/Primary\ AxisOFFSET.Time.0=1780396235721900us
-?logs2/Primary\ AxisFACTOR.Time.0=1000us
+?logs2/Primary\ AxisFACTOR.Time.0=150us
 ?system/Primary\ Axis?OFFSET.Time.0=0us
 ?system/CPOSITION=2513us
 reader.used=de.toem.serializer.genericXmlReader
 ?myNewPlain(1)ACTIVECURSOR=A
-?system/APOSITION=1811us
+?system/APOSITION=2071us
 ?testi/APOSITION=1943ms
 ?logs2ACTIVECURSOR=A
 ?logs1/APOSITION=12758200ns
@@ -50,7 +50,7 @@ dialog.plot.deduce.expand=false
 ?myNewPlain(1)/Primary\ AxisFACTOR.Time.0=1000us
 ?logs1/ml-01EXPANDED=true
 ?system/Primary\ Axis?FACTOR.Time.0=37us
-?logs1/Primary\ AxisOFFSET.Time.0=123000ns
+?logs1/Primary\ AxisOFFSET.Time.0=-13us
 ?logs2/APOSITION=16257535us
 ?system/ecuEXPANDED=true
 ?logs2/Primary\ AxisOFFSET.Date.0=2026.06.02.12\:27\:29\:155
