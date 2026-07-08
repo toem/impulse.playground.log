@@ -100,6 +100,14 @@
             </view.folder>
         </view.folder>
         <view.cursor name="C" colorIdx="2"/>
+        <view.signal name="Metrics" primarySource="Analysis/Metrics" diagram="de.toem.impulse.diagram.chart.bar" preferedHeight="248">
+            <diagramProperties len="5">
+                <stacked>true</stacked>
+                <transposed>true</transposed>
+                <legend>true</legend>
+                <categorize>1</categorize>
+            </diagramProperties>
+        </view.signal>
     </view>
     <view name="hwinst" pattern="hwinst">
         <view.signal name="afo" primarySource="hwinst/base/afo" description="Log4j pattern: [Level] Date Time Logger Method - Message"/>
