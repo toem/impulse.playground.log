@@ -131,9 +131,10 @@ ts=2026-06-02T12:25:28.351270Z sev=critical src=SENSOR_ACCEL id=EVT_010 componen
         </reader.log.pattern.option>
     </reader.log.pattern>
     <reader.log.pattern name="Plain Pattern Log Reader" namePattern="plain\.log" description="Reader for plain text logs with ISO timestamp, log level, component, and message">
-        <properties len="2">
+        <properties len="3">
             <charSet>UTF-8</charSet>
             <relativeDomain>true</relativeDomain>
+            <writeLines>true</writeLines>
         </properties>
         <reader.log.pattern.option name="Event" domainSource="1" warningPattern="WARNING" dateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'" action="1" s1="2" s2="3" s3="4" s4="5" pattern="([^\s]+)\s+\[(\w+)\]\s+([^:]+):\s+(.*?)\s+\(id=([^)]+)\)" fatalPattern="CRITICAL" domainMode="3" m1="Timestamp" m2="Level" m3="Component" m4="Message" m5="EventID" nameMode="1" domainUnit="us" tagSource="2" errorPattern="ERROR" name1Source="3">
             <example>2026-06-02T12:25:28.307722Z [INFO] ECU_SENSOR_PRESS: UART {resource} TX started, 102 bytes (id=EVT_181)&lt;br/&gt;2026-06-02T12:25:28.307772Z [INFO] STORAGE_CTRL: DMA buffer freed from 0xa7d7 (id=EVT_089)&lt;br/&gt;2026-06-02T12:25:28.307794Z [INFO] ECU_SENSOR_TEMP: Prefetch hint issued for 0x8698 (id=EVT_093)&lt;br/&gt;</example>
@@ -229,4 +230,7 @@ ts=2026-06-02T12:25:28.351270Z sev=critical src=SENSOR_ACCEL id=EVT_010 componen
 2026-06-02T12:25:28.308120Z [WARNING] GPIO_EXPANDER: Memory low: 18.54MB remaining (id=EVT_009)</example>
         </reader.log.pattern.option>
     </reader.log.pattern>
+    <serializer.builtin name="de.toem.impulse.reader.tab" namePattern="\.tab$,\.TAB$"/>
+    <serializer.builtin name="de.toem.impulse.reader.spice3" namePattern="\.raw$,\.RAW$"/>
+    <serializer.builtin name="de.toem.impulse.reader.svdat" namePattern="\.SVDat$,\.SVDAT$"/>
 </serializers>

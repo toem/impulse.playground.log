@@ -28,6 +28,7 @@
         <view.axis name="Secondary Axis"/>
     </view>
     <view name="logs2">
+        <view.signal name="RawLines" primarySource="RawLines" description="All input lines"/>
         <view.signal name="UI_CONTROLLER" primarySource="UI_CONTROLLER"/>
         <view.signal name="SECURITY_MODULE" primarySource="SECURITY_MODULE"/>
         <view.signal name="ECU_COMM_CAN" primarySource="ECU_COMM_CAN"/>
@@ -101,7 +102,7 @@
         </view.folder>
         <view.cursor name="C" colorIdx="2"/>
         <view.signal name="Metrics" primarySource="Analysis/Metrics" diagram="de.toem.impulse.diagram.chart.bar" preferedHeight="248">
-            <diagramProperties len="5">
+            <diagramProperties len="4">
                 <stacked>true</stacked>
                 <transposed>true</transposed>
                 <legend>true</legend>
@@ -119,7 +120,7 @@
         <view.axis name="Secondary Axis"/>
         <view.signal name="all fatal" iconId="ri-error-warning-fill" description="Log4j pattern: [Level] Date Time Logger Method - Message" induceProducer="de.toem.impulse.processor.expressionFilter" colorIdx="23">
             <induceProperties len="1">
-                <expression>s0.getTag()==1</expression>
+                <expression>s.getTag()==1</expression>
             </induceProperties>
             <view.source name="afo" reference="//view/afo"/>
             <view.source name="bfo2" reference="//view/bfo2"/>

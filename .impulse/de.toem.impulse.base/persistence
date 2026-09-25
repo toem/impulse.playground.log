@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<persistence name="Persitence">
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸parts" changed="1790260045800"/>
+    <persistenceEntry name="impulseFs﹕⧸ws⧸views⧸testi⧸e820%20Size⧸e820%20Size.induceProperties-expression.jx" changed="1790260045820">
+        <values len="2">
+            <it>reader.atempted</it>
+            <it>view=testi</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸views" changed="1790260045914">
+        <values len="33">
+            <it>?testi#ActiveCursor=A</it>
+            <it>?logs2/Primary%20Axis#Factor.Time.0=480us</it>
+            <it>?logs2/Primary%20Axis#Offset.Time.0=-387000us</it>
+            <it>?logs2#ActiveCursor=A</it>
+            <it>?logs1/Primary%20Axis#Factor.Time.0=42us</it>
+            <it>?logs1/Primary%20Axis#Offset.Time.0=0us</it>
+            <it>?logs1#ActiveCursor=A</it>
+            <it>?system#ActiveCursor=A</it>
+            <it>?system/accel#Expanded=true</it>
+            <it>?system/base#Expanded=false</it>
+            <it>?system#ActiveAxis=Primary Axis</it>
+            <it>?system#ActiveAxisDomain=Time</it>
+            <it>?system/Primary%20Axis#Factor.Time.0=45us</it>
+            <it>?system/Primary%20Axis#Offset.Time.0=0us</it>
+            <it>?system/Primary%20Axis#Factor.Time.1=1000ms</it>
+            <it>?system/Primary%20Axis#Offset.Time.1=0ms</it>
+            <it>?hwinst/Primary%20Axis#Factor.Time.0=5500us</it>
+            <it>?hwinst/Primary%20Axis#Offset.Time.0=0us</it>
+            <it>?hwinst#ActiveCursor=A</it>
+            <it>?modules/Primary%20Axis#Factor.Time.0=5500us</it>
+            <it>?modules/Primary%20Axis#Offset.Time.0=0us</it>
+            <it>?modules#ActiveCursor=A</it>
+            <it>?testi/Primary%20Axis#Factor.Time.0=6000us</it>
+            <it>?testi/Primary%20Axis#Offset.Time.0=0us</it>
+            <it>?logs2/A#Position=5400n</it>
+            <it>?logs2/Primary%20Axis#Factor.Date.0=1970.01.01.01:00:00:019</it>
+            <it>?logs2/Primary%20Axis#Offset.Date.0=2026.06.02.12:27:29:155</it>
+            <it>?logs2/Primary%20Axis#Factor.Index.0=4.2n</it>
+            <it>?logs2/Primary%20Axis#Offset.Index.0=0n</it>
+            <it>?logs2#ActiveAxis=Primary Axis</it>
+            <it>?logs2#ActiveAxisDomain=Time</it>
+            <it>?logs2/Primary%20Axis#Factor.Time.1=30us</it>
+            <it>?logs2/Primary%20Axis#Offset.Time.1=0us</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸1_csv.log" changed="1790260107570">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=SystemLog CSV Reader</it>
+            <it>view=logs2</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸2_gelf.log" changed="1790260109510">
+        <values len="6">
+            <it>reader.atempted</it>
+            <it>reader.used=GELF Log Reader</it>
+            <it>view=logs1</it>
+            <it>part.dialog.maximize=1</it>
+            <it>views.column.sort.Fit=-1</it>
+            <it>views.column.sort=true</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸3_sjson.log" changed="1790260110590">
+        <values len="6">
+            <it>reader.atempted</it>
+            <it>reader.used=JSON Log Reader</it>
+            <it>view=logs2</it>
+            <it>part.dialog.maximize=0</it>
+            <it>views.column.sort.Fit=-1</it>
+            <it>views.column.sort=true</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸4_log4j_xml.log" changed="1790260112545">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=Log4j XML Reader</it>
+            <it>view=logs2</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸5_log4j2_json.log" changed="1790260113876">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=Log4J2 JSON Reader</it>
+            <it>view=logs2</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸6_logfmt.log" changed="1790260115006">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=Logfmt Reader</it>
+            <it>view=logs2</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸2%20views⧸1_system.recMz" changed="1790260117107">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=de.toem.serializer.genericZmlReader</it>
+            <it>view=system</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸2%20views⧸2_hwinst.log" changed="1790260137177">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=Log4j  Pattern Reader</it>
+            <it>view=hwinst</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸2%20views⧸3_modules.log" changed="1790260138908">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=Log4j CSV Reader</it>
+            <it>view=modules</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸2%20views⧸4_testi.log" changed="1790260140514">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=Log4j YAML Reader</it>
+            <it>view=testi</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸serializers" changed="1790260155500">
+        <values len="1">
+            <it>reader.used=de.toem.serializer.genericXmlReader</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸adaptors" changed="1790260155508"/>
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸producers" changed="1790260155509"/>
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸processors" changed="1790260155511"/>
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸diagrams" changed="1790260155514"/>
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸search" changed="1790260155516"/>
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸formatters" changed="1790260155517"/>
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸templates" changed="1790260155520"/>
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸licenses" changed="1790260155530"/>
+    <persistenceEntry name="prefs﹕⧸⧸ws⧸de.toem.impulse.base⧸colors" changed="1790260155531"/>
+    <persistenceEntry name="⧸test.walMl" changed="1790320636825">
+        <values len="6">
+            <it>reader.atempted</it>
+            <it>?Log4J2%20JSON%20Reader#Expanded=false</it>
+            <it>de.toem.impulse.editor.wallet.v.default=95</it>
+            <it>de.toem.impulse.editor.wallet.wallet.tab=0</it>
+            <it>reader.used=de.toem.serializer.genericXmlReader</it>
+            <it>de.toem.impulse.editor.wallet.tabs.tab=3</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="prefs﹕⧸⧸local⧸de.toem.impulse.base⧸serializers" changed="1790320846801"/>
+    <persistenceEntry name="⧸preferences.walMl" changed="1790320961384">
+        <values len="6">
+            <it>reader.atempted</it>
+            <it>reader.used=de.toem.serializer.genericXmlReader</it>
+            <it>?Serializers#Expanded=false</it>
+            <it>de.toem.impulse.editor.wallet.tabs.tab=4</it>
+            <it>?Views#Expanded=true</it>
+            <it>part.dialog.maximize=1</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸12_yaml.log" changed="1790321097854">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=YAML Event Log Reader</it>
+            <it>view=logs2</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸11_xml.log" changed="1790321099139">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=XML Event Log Reader</it>
+            <it>view=logs2</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸10_systemc.log" changed="1790321100310">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=SystemC Log Reader</it>
+            <it>view=logs2</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸9_syslog5424.log" changed="1790321106658">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=Syslog RFC5424 Reader</it>
+            <it>view=logs1</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸7_plain.log" changed="1790321109243">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=Plain Pattern Log Reader</it>
+            <it>view=logs2</it>
+        </values>
+    </persistenceEntry>
+    <persistenceEntry name="⧸1%20formats⧸8_syslog3164.log" changed="1790321110219">
+        <values len="3">
+            <it>reader.atempted</it>
+            <it>reader.used=Syslog RFC3164 Reader</it>
+            <it>view=logs1</it>
+        </values>
+    </persistenceEntry>
+</persistence>

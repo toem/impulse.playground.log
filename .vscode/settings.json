@@ -28,7 +28,11 @@
         "*.scv": "de.toem.impulse.editor.viewer",
         "*.copilotmd": "vscode.markdown.preview.editor",
         "*.xml": "de.toem.impulse.editor.viewer",
-        "*.log": "de.toem.impulse.editor.viewer"
+        "*.log": "de.toem.impulse.editor.viewer",
+        "*.tab": "de.toem.impulse.editor.viewer",
+        "*.raw": "de.toem.impulse.editor.viewer",
+        "*.tr0": "de.toem.impulse.editor.viewer",
+        "*.walMl": "de.toem.impulse.editor.wallet"
     },
     "impulse.xdebugger": false,
     "workbench.colorTheme": "Dark+"
